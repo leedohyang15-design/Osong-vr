@@ -563,6 +563,8 @@
   function trailTick(on) {
     var m = st.minutes, now = performance.now(), dt = (now - (TRAIL.at || now)) / 1000; TRAIL.at = now;
     if (!on) { TRAIL.lo = TRAIL.hi = TRAIL.last = null; return; }
+    var fixH = NET.room && SYNC.has && SYNC.disp ? +SYNC.disp.trailH || 0 : 0;
+    if (fixH > 0) { TRAIL.lo = m - fixH * 60; TRAIL.hi = m; TRAIL.last = m; TRAIL.sky = skyKey; return; } // a fixed length ending now
     var speed = hostClock() ? SYNC.speed : st.speed, flow = Math.abs(speed) * dt / 60; // minutes the clock may run in this frame
     if (TRAIL.last == null || Math.abs(m - TRAIL.last) > 20 + flow * 1.5 || TRAIL.sky !== skyKey) { TRAIL.lo = TRAIL.hi = m; TRAIL.sky = skyKey; }
     TRAIL.lo = Math.min(TRAIL.lo, m); TRAIL.hi = Math.max(TRAIL.hi, m); TRAIL.last = m;

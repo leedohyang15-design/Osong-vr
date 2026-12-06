@@ -207,6 +207,7 @@ export class Room {
       case 'step': s.time = ((this.minutes(s) + this.clip(m.v, -720, 720, 0) + 720) % 1440 + 1440) % 1440 - 720; s.timeAt = now; break; // jump forward / back
       case 'speed': s.time = this.minutes(s); s.timeAt = now; s.speed = [-600, -60, -10, 0, 1, 10, 60, 600].includes(Number(m.v)) ? Number(m.v) : 0; break;
       case 'show': { // what every phone draws: true / false, or null to leave it to each phone
+        if (m.key === 'trailH') { s.disp = Object.assign({}, s.disp, { trailH: [0, 2, 4, 8, 12].includes(Number(m.v)) ? Number(m.v) : 0 }); break; } // 0 = grow with time
         const keys = ['lines', 'names', 'stars', 'art', 'trails', 'mw', 'dirs'];
         if (!keys.includes(m.key)) break;
         s.disp = Object.assign({}, s.disp); s.disp[m.key] = typeof m.v === 'boolean' ? m.v : undefined;

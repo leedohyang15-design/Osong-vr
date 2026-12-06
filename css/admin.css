@@ -113,6 +113,9 @@ input[type=range] { width: 100%; accent-color: var(--text-primary); margin: 0; }
 .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-top: -4px; }
 .seg4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .seg5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.seg6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.seg6 .btn { padding: 5px 4px; }
+input.date { background: var(--bg-primary); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 6px 10px; min-height: 36px; color: var(--text-primary); color-scheme: dark; font: inherit; }
 
 /* ---------- content tab ---------- */
 .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

@@ -135,6 +135,15 @@
     if (sp !== 0) lastSpeed = sp;
     if (document.activeElement !== $('hSpeed')) $('hSpeed').value = Math.max(0, SPEEDS.indexOf(sp));
     $('hSpeedText').textContent = SPEED_TEXT[String(sp)] || sp + '배';
+    var tm = trailMode();
+    document.querySelectorAll('[data-htrail]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-htrail') === tm ? 'true' : 'false'); });
+    $('hTrailText').textContent = tm === 'off' ? '끄기' : tm === '0' ? '시간 따라 자라요' : '지난 ' + tm + '시간';
+    var dt = skyNow().date;
+    if (document.activeElement !== $('hDate')) $('hDate').value = dt;
+    document.querySelectorAll('[data-hmonth]').forEach(function (b) {
+      var mo = +b.getAttribute('data-hmonth');
+      b.setAttribute('aria-pressed', (mo ? +dt.slice(5, 7) === mo && dt.slice(8) === '15' : dt === C.refSky(Date.now()).date) ? 'true' : 'false');
+    });
     $('cPlayT').textContent = sp === 0 ? '재생' : '일시정지';
     $('cPlay').querySelector('.ic').textContent = sp === 0 ? '▶' : '❚❚';
   }
@@ -143,10 +152,37 @@
   $('cPlay').addEventListener('click', function () { cmd('speed', { v: ST && ST.speed !== 0 ? 0 : (lastSpeed || 1) }); });
   document.querySelectorAll('[data-hstep]').forEach(function (b) { b.addEventListener('click', function () { cmd('step', { v: +b.getAttribute('data-hstep') }); }); });
   $('hNow').addEventListener('click', sendReference);
-  $('hDiurnal').addEventListener('click', function () { cmd('show', { key: 'trails', v: true }); cmd('speed', { v: 600 }); });
+  $('hDiurnal').addEventListener('click', function () { cmd('show', { key: 'trails', v: true }); cmd('show', { key: 'trailH', v: 0 }); cmd('speed', { v: 600 }); });
+  $('h9pm').addEventListener('click', function () { cmd('time', { v: 180 }); }); // minutes after 18:00
+
+  // ---- date (Cheongju): phones follow the presenter's sky; the clock time stays the same ----
+  function skyNow() { return ST && C.skyOk(ST.sky) ? ST.sky : C.refSky(Date.now()); }
+  function sendDate(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    var P = C.PLACES.cheongju;
+    cmd('sky', { date: date, place: 'cheongju', name: P.name, lat: P.lat, lon: P.lon, tz: P.tz });
+  }
+  $('hDate').addEventListener('change', function () { sendDate(this.value); });
+  document.querySelectorAll('[data-hmonth]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mo = +b.getAttribute('data-hmonth');
+      if (!mo) { sendDate(C.refSky(Date.now()).date); return; }
+      sendDate(skyNow().date.slice(0, 4) + '-' + (mo < 10 ? '0' : '') + mo + '-15');
+    });
+  });
+
+  // ---- star trails: off, growing with time, or a fixed length ending now ----
+  function trailMode() { var ds = (ST && ST.disp) || {}; return ds.trails !== true ? 'off' : String(ds.trailH || 0); }
+  document.querySelectorAll('[data-htrail]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-htrail');
+      if (v === 'off') { cmd('show', { key: 'trails', v: false }); return; }
+      cmd('show', { key: 'trailH', v: +v }); cmd('show', { key: 'trails', v: true });
+    });
+  });
 
   // ---- what every phone draws ----
-  var DISP = [['art', '별자리 그림', true], ['lines', '별자리 선', true], ['names', '별자리 이름', true], ['stars', '별 이름', true], ['trails', '별의 궤적', false], ['mw', '은하수', true], ['dirs', '동서남북', true]];
+  var DISP = [['art', '별자리 그림', true], ['lines', '별자리 선', true], ['names', '별자리 이름', true], ['stars', '별 이름', true], ['mw', '은하수', true], ['dirs', '동서남북', true]]; // star trails: 운영 제어
   DISP.forEach(function (d) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'btn switch'; b.textContent = d[1];
     b.setAttribute('data-disp', d[0]); b.setAttribute('aria-pressed', d[2] ? 'true' : 'false');

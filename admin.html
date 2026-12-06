@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#292A2D">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/admin.css?v=10">
+<link rel="stylesheet" href="css/admin.css?v=11">
 </head>
 <body>
 <!-- only an old sync server (worker.js before the password was removed) asks for this -->
@@ -89,9 +89,33 @@
             </div>
             <div class="row">
               <button type="button" class="btn sm" id="hNow">지금 시각으로</button>
+              <button type="button" class="btn sm" id="h9pm">오후 9시로</button>
               <button type="button" class="btn sm" id="hDiurnal">일주운동 보기</button>
             </div>
-            <p class="note">기준은 진행자 화면을 연 순간의 청주 하늘이에요. 이야기 장면은 장면에 정해진 시각을 따라가요.</p>
+            <div class="row spread">
+              <span class="label">날짜 · 청주</span>
+              <input type="date" id="hDate" class="date" min="1900-01-01" max="2100-12-31" aria-label="하늘 날짜">
+            </div>
+            <div class="seg5">
+              <button type="button" class="btn sm" data-hmonth="1">1월</button>
+              <button type="button" class="btn sm" data-hmonth="4">4월</button>
+              <button type="button" class="btn sm" data-hmonth="7">7월</button>
+              <button type="button" class="btn sm" data-hmonth="10">10월</button>
+              <button type="button" class="btn sm" data-hmonth="0">오늘</button>
+            </div>
+            <div class="row spread">
+              <span class="label">별의 궤적</span>
+              <span class="value" id="hTrailText">끄기</span>
+            </div>
+            <div class="seg6">
+              <button type="button" class="btn sm" data-htrail="off">끄기</button>
+              <button type="button" class="btn sm" data-htrail="0" title="켠 뒤로 하늘 시간이 흐른 만큼 그려요">시간 따라</button>
+              <button type="button" class="btn sm" data-htrail="2">2시간</button>
+              <button type="button" class="btn sm" data-htrail="4">4시간</button>
+              <button type="button" class="btn sm" data-htrail="8">8시간</button>
+              <button type="button" class="btn sm" data-htrail="12">12시간</button>
+            </div>
+            <p class="note">기준은 진행자 화면을 연 순간의 청주 하늘이에요. 날짜를 바꾸면 시각은 그대로 두고 그날 하늘로 바뀌어요(1·4·7·10월은 15일). 2·4·8·12시간 궤적은 지금까지의 그 시간 동안 별이 지나간 길을 바로 그려요. 이야기 장면은 장면에 정해진 날짜·시각을 따라가요.</p>
           </div>
         </section>
 
@@ -269,7 +293,7 @@
 <script src="js/sky-core.js?v=10"></script>
 <script src="story.js?v=10"></script>
 <script src="quiz.js?v=1"></script>
-<script src="js/admin.js?v=10"></script>
+<script src="js/admin.js?v=11"></script>
 
 </body>
 </html>
